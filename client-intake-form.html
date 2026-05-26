@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>파인애드 — 홈페이지·콘텐츠 마케팅 정보 수집 설문</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    background: #F5F6F8;
+    color: #1A1A1A;
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+
+  /* 헤더 */
+  .header {
+    background: #1A1A1A;
+    color: #fff;
+    padding: 28px 24px 24px;
+    text-align: center;
+  }
+  .header .logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #D4AF37;
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.7;
+  }
+
+  /* 진행 안내 */
+  .intro {
+    background: #fff;
+    border-left: 4px solid #D4AF37;
+    margin: 20px 16px 0;
+    padding: 16px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: #444;
+    line-height: 1.75;
+  }
+  .intro strong { color: #1A1A1A; }
+
+  /* 섹션 카드 */
+  .section {
+    background: #fff;
+    margin: 16px 16px 0;
+    border-radius: 12px;
+    padding: 24px 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.07);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #EFEFEF;
+  }
+  .section-num {
+    background: #1A1A1A;
+    color: #D4AF37;
+    font-size: 12px;
+    font-weight: 700;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1A1A1A;
+  }
+  .section-desc {
+    font-size: 12px;
+    color: #888;
+    margin-top: 2px;
+  }
+
+  /* 필드 */
+  .field {
+    margin-bottom: 18px;
+  }
+  .field:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 7px;
+  }
+  label .req {
+    color: #E53E3E;
+    margin-left: 2px;
+    font-weight: 700;
+  }
+  label .opt {
+    color: #999;
+    font-size: 12px;
+    font-weight: 400;
+    margin-left: 4px;
+  }
+  .hint {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 7px;
+    margin-top: -4px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="url"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #1A1A1A;
+    background: #FAFAFA;
+    transition: border-color .15s;
+    -webkit-appearance: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #D4AF37;
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* 그룹 (두 칸) */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .field-row .field { margin-bottom: 0; }
+
+  /* 체크박스 그룹 */
+  .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #F5F6F8;
+    border: 1.5px solid #E0E0E0;
+    border-radius: 20px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #444;
+    transition: all .15s;
+    user-select: none;
+  }
+  .check-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #D4AF37;
+    flex-shrink: 0;
+    border: none;
+    padding: 0;
+  }
+  .check-item:has(input:checked) {
+    background: #FFF8E6;
+    border-color: #D4AF37;
+    color: #1A1A1A;
+    font-weight: 600;
+  }
+
+  /* 소과목 박스 */
+  .sub-box {
+    background: #F9F9F9;
+    border: 1px solid #EBEBEB;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .sub-box .sub-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #555;
+    margin-bottom: 10px;
+  }
+
+  /* 구분선 */
+  .divider {
+    border: none;
+    border-top: 1px dashed #E8E8E8;
+    margin: 18px 0;
+  }
+
+  /* 제출 버튼 */
+  .submit-wrap {
+    margin: 24px 16px 0;
+  }
+  button[type="submit"] {
+    width: 100%;
+    padding: 16px;
+    background: #1A1A1A;
+    color: #D4AF37;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: opacity .2s;
+  }
+  button[type="submit"]:hover { opacity: .88; }
+
+  .submit-note {
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    margin-top: 12px;
+    line-height: 1.7;
+  }
+
+  /* 감사 메시지 (숨김) */
+  #thanks {
+    display: none;
+    background: #fff;
+    margin: 20px 16px;
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,.07);
+  }
+  #thanks .icon { font-size: 40px; margin-bottom: 14px; }
+  #thanks h2 { font-size: 20px; margin-bottom: 10px; color: #1A1A1A; }
+  #thanks p { font-size: 14px; color: #666; line-height: 1.75; }
+
+  /* 아코디언 */
+  .accordion-item {
+    border: 1.5px solid #E8E8E8;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .accordion-item.hidden { display: none; }
+
+  .accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 16px;
+    background: #F5F6F8;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s;
+  }
+  .accordion-header:hover { background: #EFEFEF; }
+  .accordion-item.open .accordion-header { background: #FFF8E6; border-bottom: 1.5px solid #E8E8E8; }
+
+  .acc-label { font-size: 14px; font-weight: 700; color: #1A1A1A; }
+  .acc-arrow { font-size: 11px; color: #888; transition: transform .2s; }
+
+  .accordion-body {
+    display: none;
+    padding: 16px;
+    background: #fff;
+  }
+  .accordion-item.open .accordion-body { display: block; }
+  .accordion-body .field:last-child { margin-bottom: 0; }
+
+  /* 추가 버튼 */
+  .add-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px;
+    background: #fff;
+    border: 1.5px dashed #D4AF37;
+    border-radius: 8px;
+    color: #B8952F;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .add-btn:hover { background: #FFFBF0; }
+  .add-btn:disabled { opacity: .35; cursor: default; }
+
+  @media (max-width: 380px) {
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">파인애드·</div>
+  <p>홈페이지 제작 + 콘텐츠 마케팅 방향 수립을 위한 정보 수집 설문입니다.<br>
+  약 15~20분 소요됩니다. 모르시는 항목은 공란으로 두셔도 됩니다.</p>
+</div>
+
+<div class="intro">
+  <strong>작성하신 내용은 두 가지에 활용됩니다.</strong><br>
+  ① 홈페이지 제작 (기본 정보·디자인·페이지 구성)<br>
+  ② 이후 발행될 블로그·SNS·웹사이트 포스팅 등 콘텐츠 방향 설정<br><br>
+  별표(<span style="color:#E53E3E">*</span>)는 필수 항목, 나머지는 선택입니다.<br>
+  사진·파일은 설문 후 카톡으로 보내주셔도 됩니다.
+</div>
+
+<form id="intakeForm" action="https://formsubmit.co/niggolai392@gmail.com" method="POST">
+
+  <!-- FormSubmit 설정 -->
+  <input type="hidden" name="_subject" value="[파인애드] 거래처 홈페이지 정보 수집 설문 제출">
+  <input type="hidden" name="_next" value="">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+
+  <!-- ───── 섹션 1: 기본 정보 ───── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">기본 정보</div>
+        <div class="section-desc">계약·홈페이지에 사용되는 핵심 정보</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>병원명 (정확하게) <span class="req">*</span></label>
+      <p class="hint">사업자등록증 기준 정식 명칭. 예: 바른생각치과의원</p>
+      <input type="text" name="병원명" placeholder="예: ○○치과의원" required>
+    </div>
+
+    <div class="field">
+      <label>대표 전화 <span class="req">*</span></label>
+      <input type="tel" name="전화번호" placeholder="예: 02-1234-5678" required>
+    </div>
+
+    <div class="field">
+      <label>대표자(원장)명 <span class="req">*</span></label>
+      <input type="text" name="원장명" placeholder="예: 김민준" required>
+    </div>
+
+    <div class="field">
+      <label>사업자등록번호</label>
+      <input type="text" name="사업자번호" placeholder="예: 123-45-67890">
+    </div>
+
+    <div class="field">
+      <label>병원 주소 <span class="req">*</span></label>
+      <p class="hint">도로명 주소 전체. 예: 서울 강남구 테헤란로 123, 2층</p>
+      <input type="text" name="병원주소" placeholder="예: 서울 강남구 역삼동 테헤란로 123, 2층" required>
+    </div>
+  </div>
+
+  <!-- ───── 섹션 2: 온라인 채널 · 링크 ───── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">온라인 채널 · 링크</div>
+        <div class="section-desc">운영 중인 채널 링크 — 없으면 공란</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>네이버 플레이스</label>
+      <input type="url" name="플레이스_URL" placeholder="예: https://naver.me/xxxxxxxx">
+    </div>
+    <div class="field">
+      <label>네이버 블로그</label>
+      <input type="url" name="블로그_URL" placeholder="예: https://blog.naver.com/○○clinic">
+    </div>
+    <div class="field">
+      <label>인스타그램</label>
+      <input type="text" name="인스타_URL" placeholder="예: https://instagram.com/○○clinic">
+    </div>
+    <div class="field">
+      <label>유튜브</label>
+      <input type="url" name="유튜브_URL" placeholder="예: https://youtube.com/@○○clinic">
+    </div>
+    <div class="field">
+      <label>카카오채널</label>
+      <input type="url" name="카카오채널URL" placeholder="예: https://pf.kakao.com/_xxxxx">
+    </div>
+    <div class="field">
+      <label>기존 홈페이지</label>
+      <input type="url" name="기존홈페이지URL" placeholder="예: https://www.○○clinic.com">
+    </div>
+  </div>
+
+  <!-- ───── 섹션 2-B: 원장 정보 ───── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">원장 정보</div>
+        <div class="section-desc">원장이 여러 명인 경우 + 버튼으로 추가 (최대 8명)</div>
+      </div>
+    </div>
+
+    <div id="doctor-list">
+
+      <div class="accordion-item open" data-index="1">
+        <div class="accordion-header">
+          <span class="acc-label">원장 1</span>
+          <span class="acc-arrow">▲</span>
+        </div>
+        <div class="accordion-body">
+          <div class="field">
+            <label>이름 <span class="req">*</span></label>
+            <input type="text" name="원장1_이름" placeholder="예: 김민준" required>
+          </div>
+          <div class="field">
+            <label>직함</label>
+            <input type="text" name="원장1_직함" placeholder="예: 대표원장 · 통합치의학 전문의">
+          </div>
+          <div class="field">
+            <label>경력</label>
+            <input type="text" name="원장1_경력1" placeholder="경력 1" style="margin-bottom:8px">
+            <input type="text" name="원장1_경력2" placeholder="경력 2" style="margin-bottom:8px">
+            <input type="text" name="원장1_경력3" placeholder="경력 3 (선택)" style="margin-bottom:8px">
+            <input type="text" name="원장1_경력4" placeholder="경력 4 (선택)">
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="2">
+        <div class="accordion-header">
+          <span class="acc-label">원장 2</span>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <div class="field"><label>이름</label><input type="text" name="원장2_이름" placeholder="예: 이수진"></div>
+          <div class="field"><label>직함</label><input type="text" name="원장2_직함" placeholder="예: 원장 · 교정 전문의"></div>
+          <div class="field"><label>경력</label>
+            <input type="text" name="원장2_경력1" placeholder="경력 1" style="margin-bottom:8px">
+            <input type="text" name="원장2_경력2" placeholder="경력 2" style="margin-bottom:8px">
+            <input type="text" name="원장2_경력3" placeholder="경력 3 (선택)" style="margin-bottom:8px">
+            <input type="text" name="원장2_경력4" placeholder="경력 4 (선택)">
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="3">
+        <div class="accordion-header"><span class="acc-label">원장 3</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>이름</label><input type="text" name="원장3_이름" placeholder="예: 박철수"></div>
+          <div class="field"><label>직함</label><input type="text" name="원장3_직함" placeholder="직함"></div>
+          <div class="field"><label>경력</label>
+            <input type="text" name="원장3_경력1" placeholder="경력 1" style="margin-bottom:8px">
+            <input type="text" name="원장3_경력2" placeholder="경력 2" style="margin-bottom:8px">
+            <input type="text" name="원장3_경력3" placeholder="경력 3 (선택)" style="margin-bottom:8px">
+            <input type="text" name="원장3_경력4" placeholder="경력 4 (선택)">
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="4">
+        <div class="accordion-header"><span class="acc-label">원장 4</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>이름</label><input type="text" name="원장4_이름" placeholder="예: 최지영"></div>
+          <div class="field"><label>직함</label><input type="text" name="원장4_직함" placeholder="직함"></div>
+          <div class="field"><label>경력</label>
+            <input type="text" name="원장4_경력1" placeholder="경력 1" style="margin-bottom:8px">
+            <input type="text" name="원장4_경력2" placeholder="경력 2" style="margin-bottom:8px">
+            <input type="text" name="원장4_경력3" placeholder="경력 3 (선택)" style="margin-bottom:8px">
+            <input type="text" name="원장4_경력4" placeholder="경력 4 (선택)">
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="5">
+        <div class="accordion-header"><span class="acc-label">원장 5</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>이름</label><input type="text" name="원장5_이름" placeholder="이름"></div>
+          <div class="field"><label>직함</label><input type="text" name="원장5_직함" placeholder="직함"></div>
+          <div class="field"><label>경력</label>
+            <input type="text" name="원장5_경력1" placeholder="경력 1" style="margin-bottom:8px">
+            <input type="text" name="원장5_경력2" placeholder="경력 2" style="margin-bottom:8px">
+            <input type="text" name="원장5_경력3" placeholder="경력 3 (선택)" style="margin-bottom:8px">
+            <input type="text" name="원장5_경력4" placeholder="경력 4 (선택)">
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="6">
+        <div class="accordion-header"><span class="acc-label">원장 6</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>이름</label><input type="text" name="원장6_이름" placeholder="이름"></div>
+          <div class="field"><label>직함</label><input type="text" name="원장6_직함" placeholder="직함"></div>
+          <div class="field"><label>경력</label>
+            <input type="text" name="원장6_경력1" placeholder="경력 1" style="margin-bottom:8px">
+            <input type="text" name="원장6_경력2" placeholder="경력 2" style="margin-bottom:8px">
+            <input type="text" name="원장6_경력3" placeholder="경력 3 (선택)" style="margin-bottom:8px">
+            <input type="text" name="원장6_경력4" placeholder="경력 4 (선택)">
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="7">
+        <div class="accordion-header"><span class="acc-label">원장 7</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>이름</label><input type="text" name="원장7_이름" placeholder="이름"></div>
+          <div class="field"><label>직함</label><input type="text" name="원장7_직함" placeholder="직함"></div>
+          <div class="field"><label>경력</label>
+            <input type="text" name="원장7_경력1" placeholder="경력 1" style="margin-bottom:8px">
+            <input type="text" name="원장7_경력2" placeholder="경력 2" style="margin-bottom:8px">
+            <input type="text" name="원장7_경력3" placeholder="경력 3 (선택)" style="margin-bottom:8px">
+            <input type="text" name="원장7_경력4" placeholder="경력 4 (선택)">
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="8">
+        <div class="accordion-header"><span class="acc-label">원장 8</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>이름</label><input type="text" name="원장8_이름" placeholder="이름"></div>
+          <div class="field"><label>직함</label><input type="text" name="원장8_직함" placeholder="직함"></div>
+          <div class="field"><label>경력</label>
+            <input type="text" name="원장8_경력1" placeholder="경력 1" style="margin-bottom:8px">
+            <input type="text" name="원장8_경력2" placeholder="경력 2" style="margin-bottom:8px">
+            <input type="text" name="원장8_경력3" placeholder="경력 3 (선택)" style="margin-bottom:8px">
+            <input type="text" name="원장8_경력4" placeholder="경력 4 (선택)">
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <button type="button" class="add-btn" id="add-doctor">+ 원장 추가</button>
+  </div>
+
+  <!-- ───── 섹션 3: 병원 소개 ───── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">병원 소개</div>
+        <div class="section-desc">슬로건 · 강점 · 진료과목 — 콘텐츠 제작의 핵심 재료입니다</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>병원 슬로건</label>
+      <p class="hint">한 문장으로 병원을 표현하는 말. 없으면 파인애드가 만들어 드립니다.</p>
+      <input type="text" name="슬로건" placeholder="예: 정직한 진료, 필요한 것만">
+    </div>
+
+    <div class="field">
+      <label>우리 병원의 강점 <span class="req">*</span></label>
+      <p class="hint">경쟁 병원과 다른 점, 자랑하고 싶은 것, 환자들이 좋아하는 것 — 자유롭게 쓰세요</p>
+      <textarea name="병원강점" placeholder="예: 원장이 직접 상담부터 시술까지 / 뼈이식 없는 임플란트 가능 / 통증 최소화 마취 전문 / 당일 예약 가능..." rows="5" required></textarea>
+    </div>
+
+    <hr class="divider">
+
+    <div class="field">
+      <label>진료과목 <span class="req">*</span></label>
+      <p class="hint">과목명 + 세부 설명 (예: 임플란트 / 뼈이식·전체임플란트·즉시로딩 포함). 최대 8개.</p>
+    </div>
+
+    <div id="treatment-list">
+
+      <div class="accordion-item open" data-index="1">
+        <div class="accordion-header">
+          <span class="acc-label">진료과목 1</span>
+          <span class="acc-arrow">▲</span>
+        </div>
+        <div class="accordion-body">
+          <div class="field"><label>과목명 <span class="req">*</span></label><input type="text" name="진료과목1_이름" placeholder="예: 임플란트" required></div>
+          <div class="field"><label>세부 설명</label><textarea name="진료과목1_설명" placeholder="예: 뼈이식, 전체임플란트, 즉시로딩 임플란트 포함. 당일 상담 가능." rows="2"></textarea></div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="2">
+        <div class="accordion-header"><span class="acc-label">진료과목 2</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>과목명</label><input type="text" name="진료과목2_이름" placeholder="예: 치아교정"></div>
+          <div class="field"><label>세부 설명</label><textarea name="진료과목2_설명" placeholder="세부 설명" rows="2"></textarea></div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="3">
+        <div class="accordion-header"><span class="acc-label">진료과목 3</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>과목명</label><input type="text" name="진료과목3_이름" placeholder="예: 심미치료"></div>
+          <div class="field"><label>세부 설명</label><textarea name="진료과목3_설명" placeholder="세부 설명" rows="2"></textarea></div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="4">
+        <div class="accordion-header"><span class="acc-label">진료과목 4</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>과목명</label><input type="text" name="진료과목4_이름" placeholder="예: 일반진료"></div>
+          <div class="field"><label>세부 설명</label><textarea name="진료과목4_설명" placeholder="세부 설명" rows="2"></textarea></div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="5">
+        <div class="accordion-header"><span class="acc-label">진료과목 5</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>과목명</label><input type="text" name="진료과목5_이름" placeholder="과목명"></div>
+          <div class="field"><label>세부 설명</label><textarea name="진료과목5_설명" placeholder="세부 설명" rows="2"></textarea></div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="6">
+        <div class="accordion-header"><span class="acc-label">진료과목 6</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>과목명</label><input type="text" name="진료과목6_이름" placeholder="과목명"></div>
+          <div class="field"><label>세부 설명</label><textarea name="진료과목6_설명" placeholder="세부 설명" rows="2"></textarea></div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="7">
+        <div class="accordion-header"><span class="acc-label">진료과목 7</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>과목명</label><input type="text" name="진료과목7_이름" placeholder="과목명"></div>
+          <div class="field"><label>세부 설명</label><textarea name="진료과목7_설명" placeholder="세부 설명" rows="2"></textarea></div>
+        </div>
+      </div>
+
+      <div class="accordion-item hidden" data-index="8">
+        <div class="accordion-header"><span class="acc-label">진료과목 8</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body">
+          <div class="field"><label>과목명</label><input type="text" name="진료과목8_이름" placeholder="과목명"></div>
+          <div class="field"><label>세부 설명</label><textarea name="진료과목8_설명" placeholder="세부 설명" rows="2"></textarea></div>
+        </div>
+      </div>
+
+    </div>
+    <button type="button" class="add-btn" id="add-treatment">+ 진료과목 추가</button>
+  </div>
+
+  <!-- ───── 섹션 4: 운영 시간 ───── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">진료시간</div>
+        <div class="section-desc">홈페이지 하단 정보 + 스키마 데이터에 사용</div>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>평일 <span class="req">*</span></label>
+        <input type="text" name="진료시간_평일" placeholder="예: 09:00 – 19:00" required>
+      </div>
+      <div class="field">
+        <label>토요일</label>
+        <input type="text" name="진료시간_토요일" placeholder="예: 09:00 – 14:00">
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>점심시간</label>
+        <input type="text" name="진료시간_점심" placeholder="예: 13:00 – 14:00">
+      </div>
+      <div class="field">
+        <label>휴진일</label>
+        <input type="text" name="휴진일" placeholder="예: 일요일·공휴일">
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ───── 섹션 5: 콘텐츠 마케팅 방향 ───── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">콘텐츠 마케팅 방향</div>
+        <div class="section-desc">블로그·홈페이지 콘텐츠 제작에 사용됩니다</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>환자들이 가장 자주 묻는 질문 <span class="req">*</span></label>
+      <p class="hint">상담·전화에서 반복되는 질문 — 블로그 글·FAQ 소재로 그대로 씁니다</p>
+    </div>
+
+    <div id="faq-list">
+      <div class="accordion-item open" data-index="1">
+        <div class="accordion-header"><span class="acc-label">질문 1</span><span class="acc-arrow">▲</span></div>
+        <div class="accordion-body">
+          <div class="field"><input type="text" name="FAQ1" placeholder="예: 임플란트 가격이 얼마예요?" required></div>
+        </div>
+      </div>
+      <div class="accordion-item open" data-index="2">
+        <div class="accordion-header"><span class="acc-label">질문 2</span><span class="acc-arrow">▲</span></div>
+        <div class="accordion-body">
+          <div class="field"><input type="text" name="FAQ2" placeholder="예: 교정하면 얼마나 걸려요?"></div>
+        </div>
+      </div>
+      <div class="accordion-item open" data-index="3">
+        <div class="accordion-header"><span class="acc-label">질문 3</span><span class="acc-arrow">▲</span></div>
+        <div class="accordion-body">
+          <div class="field"><input type="text" name="FAQ3" placeholder="질문을 입력하세요"></div>
+        </div>
+      </div>
+      <div class="accordion-item hidden" data-index="4">
+        <div class="accordion-header"><span class="acc-label">질문 4</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body"><div class="field"><input type="text" name="FAQ4" placeholder="질문을 입력하세요"></div></div>
+      </div>
+      <div class="accordion-item hidden" data-index="5">
+        <div class="accordion-header"><span class="acc-label">질문 5</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body"><div class="field"><input type="text" name="FAQ5" placeholder="질문을 입력하세요"></div></div>
+      </div>
+      <div class="accordion-item hidden" data-index="6">
+        <div class="accordion-header"><span class="acc-label">질문 6</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body"><div class="field"><input type="text" name="FAQ6" placeholder="질문을 입력하세요"></div></div>
+      </div>
+      <div class="accordion-item hidden" data-index="7">
+        <div class="accordion-header"><span class="acc-label">질문 7</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body"><div class="field"><input type="text" name="FAQ7" placeholder="질문을 입력하세요"></div></div>
+      </div>
+      <div class="accordion-item hidden" data-index="8">
+        <div class="accordion-header"><span class="acc-label">질문 8</span><span class="acc-arrow">▼</span></div>
+        <div class="accordion-body"><div class="field"><input type="text" name="FAQ8" placeholder="질문을 입력하세요"></div></div>
+      </div>
+    </div>
+    <button type="button" class="add-btn" id="add-faq">+ 질문 추가</button>
+
+    <div class="field" style="margin-top:20px">
+      <label>주요 타겟 키워드</label>
+      <p class="hint">검색 상위노출을 원하는 키워드. 예: 강남역 임플란트 / 홍대 치아교정 비용. 모르면 비워두세요.</p>
+      <input type="text" name="타겟키워드1" placeholder="키워드 1 (예: 강남역 임플란트)" style="margin-bottom:8px">
+      <input type="text" name="타겟키워드2" placeholder="키워드 2 (예: 강남 치아교정 비용)" style="margin-bottom:8px">
+      <input type="text" name="타겟키워드3" placeholder="키워드 3 (선택)">
+    </div>
+
+    <div class="field" style="margin-top:20px">
+      <label>마케팅에서 가장 강조하고 싶은 것</label>
+      <p class="hint">병원 강점 중에서도 가장 앞세우고 싶은 딱 한 가지</p>
+      <textarea name="핵심메시지" placeholder="예: 이 동네에서 원장이 직접 진료하는 병원은 우리뿐이라는 것" rows="3"></textarea>
+    </div>
+  </div>
+
+  <!-- ───── 섹션 6: 사진 · 이미지 ───── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div>
+        <div class="section-title">사진 · 이미지</div>
+        <div class="section-desc">없으면 공란 — 나중에 카톡으로 전송 가능</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>원장 사진 보유 여부</label>
+      <div class="check-group">
+        <label class="check-item"><input type="radio" name="원장사진여부" value="있음 (카톡 전송)"> 있음 (카톡 전송)</label>
+        <label class="check-item"><input type="radio" name="원장사진여부" value="없음 (AI 생성 요청)"> 없음 (AI 생성 요청)</label>
+        <label class="check-item"><input type="radio" name="원장사진여부" value="추후 제공"> 추후 제공</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>시설 사진 보유 여부</label>
+      <div class="check-group">
+        <label class="check-item"><input type="radio" name="시설사진여부" value="있음 (카톡 전송)"> 있음 (카톡 전송)</label>
+        <label class="check-item"><input type="radio" name="시설사진여부" value="없음 (AI 생성 요청)"> 없음 (AI 생성 요청)</label>
+        <label class="check-item"><input type="radio" name="시설사진여부" value="추후 제공"> 추후 제공</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>기존 로고 파일 보유 여부</label>
+      <div class="check-group">
+        <label class="check-item"><input type="radio" name="로고여부" value="있음 (카톡 전송)"> 있음 (카톡 전송)</label>
+        <label class="check-item"><input type="radio" name="로고여부" value="없음 (신규 제작 요청)"> 없음 (신규 제작 요청)</label>
+        <label class="check-item"><input type="radio" name="로고여부" value="불필요"> 불필요</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 섹션 7: 추가 요청 ───── -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div>
+        <div class="section-title">추가 요청 사항</div>
+        <div class="section-desc">꼭 넣고 싶은 내용, 주의사항 등 자유롭게</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>기타 요청 / 전달 사항</label>
+      <textarea name="기타요청" placeholder="꼭 넣어달라는 내용, 빼달라는 것, 주의사항 등 자유롭게 적어주세요" rows="4"></textarea>
+    </div>
+  </div>
+
+  <!-- 제출 버튼 -->
+  <div class="submit-wrap">
+    <button type="submit">설문 제출하기</button>
+    <p class="submit-note">
+      제출 후 <strong>1~2 영업일 내</strong> 담당자가 연락드립니다.<br>
+      사진·파일은 카카오채널로 보내주세요 → <a href="https://pf.kakao.com/_xfxkixaG" style="color:#D4AF37">파인애드 카톡 채널</a>
+    </p>
+  </div>
+
+</form>
+
+<!-- 감사 메시지 -->
+<div id="thanks">
+  <div class="icon">✅</div>
+  <h2>설문이 제출되었습니다</h2>
+  <p>소중한 정보 감사합니다.<br>
+  <strong>1~2 영업일 내</strong> 담당자가 연락드릴게요.<br><br>
+  사진·파일이 있으시면<br>
+  카카오채널로 보내주세요.</p>
+</div>
+
+<script>
+  // 아코디언 토글 + 추가 버튼
+  function initAccordion(listId, addBtnId) {
+    const list = document.getElementById(listId);
+    const addBtn = document.getElementById(addBtnId);
+    if (!list || !addBtn) return;
+
+    // 헤더 클릭 → 토글
+    list.addEventListener('click', e => {
+      const header = e.target.closest('.accordion-header');
+      if (!header) return;
+      const item = header.closest('.accordion-item');
+      const isOpen = item.classList.contains('open');
+      item.classList.toggle('open', !isOpen);
+      header.querySelector('.acc-arrow').textContent = isOpen ? '▼' : '▲';
+    });
+
+    // 추가 버튼
+    addBtn.addEventListener('click', () => {
+      const hidden = list.querySelector('.accordion-item.hidden');
+      if (!hidden) { addBtn.disabled = true; return; }
+      hidden.classList.remove('hidden');
+      hidden.classList.add('open');
+      hidden.querySelector('.accordion-body').style.display = 'block';
+      hidden.querySelector('.acc-arrow').textContent = '▲';
+      hidden.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (!list.querySelector('.accordion-item.hidden')) addBtn.disabled = true;
+    });
+  }
+
+  initAccordion('doctor-list', 'add-doctor');
+  initAccordion('treatment-list', 'add-treatment');
+  initAccordion('faq-list', 'add-faq');
+
+  // FormSubmit 성공 후 감사 메시지 표시
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('submitted') === 'true') {
+    document.getElementById('intakeForm').style.display = 'none';
+    document.querySelector('.intro').style.display = 'none';
+    document.getElementById('thanks').style.display = 'block';
+  }
+
+  // _next를 현재 URL + ?submitted=true 로 동적 세팅
+  document.addEventListener('DOMContentLoaded', () => {
+    const nextInput = document.querySelector('input[name="_next"]');
+    nextInput.value = window.location.href.split('?')[0] + '?submitted=true';
+  });
+</script>
+
+</body>
+</html>
